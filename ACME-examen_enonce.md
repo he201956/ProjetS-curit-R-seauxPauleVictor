@@ -72,7 +72,7 @@ Vous disposez d'un accès au segment de laboratoire **10.9.0.0/24**.
 
 ---
 
-## Partie C — Attaque réseau : MITM sur Telnet (≈35 min — 5 pts) · *TP3*
+## Partie C — Attaque réseau : MITM sur Telnet (≈30 min — 5 pts) · *TP3*
 
 Trois machines sur `10.9.0.0/24` : **A** (`10.9.0.5`), **B** (`10.9.0.6`), **M** (vous, l'attaquant, `10.9.0.105`).
 L'utilisateur de A se connecte régulièrement en **Telnet** sur B.
@@ -97,7 +97,7 @@ L'utilisateur de A se connecte régulièrement en **Telnet** sur B.
 
 ---
 
-## Partie D — Attaque de l'application web (≈40 min — 5 pts) · *TP4*
+## Partie D — Attaque de l'application web (≈35 min — 5 pts) · *TP4*
 
 Le portail interne d'ACME (« ACME Intranet ») est accessible en local : **http://127.0.0.1:3001**.
 

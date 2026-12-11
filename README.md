@@ -15,11 +15,11 @@ Examen pratique **2 h, hors-ligne**, couvrant **4 séances de TP** (TP1 à TP4).
 
 | Exigence de la consigne | Où c'est traité |
 |---|---|
-| Examen de 2 h | Budget détaillé dans l'énoncé (~110 min) |
+| Examen de 2 h | Budget détaillé dans l'énoncé (15 + 25 + 30 + 35 + 5 = 110 min, 10 min de marge) |
 | Sans accès Internet | Pare-feu *Deny by Default* + labos tout-en-local (environnement § 2) |
 | Refléter les TP, ≥ 3 séances | Couvre **4 TP** : A=TP1, B=TP2, C=TP3, D=TP4 |
 | QCM théoriques (optionnel) | Partie A (4 questions justifiées) |
-| Se baser sur des ressources existantes | Réutilise les labos SEED (TP3) et Juice Shop (TP4) |
+| Se baser sur des ressources existantes | Labos maison inspirés de SEED (TP3) et Juice Shop (TP4), et des techniques vues en TP |
 | **Commencer par** images Docker/programmes | `environnement.md` § 1 |
 | **Commencer par** sites autorisés au pare-feu | `environnement.md` § 2 |
 

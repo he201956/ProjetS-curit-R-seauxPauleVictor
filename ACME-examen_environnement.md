@@ -10,7 +10,8 @@
 
 ### 1.1 Images Docker préchargées (hors-ligne)
 
-Environnement **100 % maison** (ni Juice Shop ni SEED), construit à partir des sources fournies
+Environnement **maison**, *inspiré* des labos SEED (TP3) et Juice Shop (TP4) mais sans en
+réutiliser les images, construit à partir des sources fournies
 dans `environnement/` (`docker compose up -d --build`). Images de base : `python:3.11-alpine`,
 `python:3.11-slim`, `ubuntu:22.04`.
 
@@ -44,10 +45,11 @@ dans `environnement/` (`docker compose up -d --build`). Images de base : `python
 
 | Destination autorisée | Protocole / port | Justification |
 |---|---|---|
-| `127.0.0.1` (loopback) | tous | Outils locaux + portail Juice Shop (`127.0.0.1:3001`) |
+| `127.0.0.1` (loopback) | tous | Outils locaux + portail web ACME (`127.0.0.1:3001`) |
 | `http://127.0.0.1:3001` | TCP 3001 | Accès au portail web vulnérable local | 
 | `10.9.0.0/24` | tous (TCP/UDP/ICMP) | Réseau de laboratoire (hôtes A/B/M : scan, ARP, Telnet) |
 | Bridges Docker (`172.16.0.0/12`) | tous | Communication interne des conteneurs |
+| Serveur DHCP de l'hyperviseur (VMware NAT) | UDP 67/68 | Garder l'IP de la VM pendant l'épreuve (sinon le bail expire et la VM perd le réseau) |
 | **Tout le reste (`0.0.0.0/0`)** | **tous** | **BLOQUÉ** — aucun accès Internet ; pas d'outils en ligne (jwt.io, crt.sh, gtfobins, nvd.nist.gov…) |
 
 > **Décision de conception :** l'examen étant 100 % local, **aucun site Internet public n'est
@@ -56,7 +58,9 @@ dans `environnement/` (`docker compose up -d --build`). Images de base : `python
 ### Règles iptables correspondantes
 
 ```bash
-sudo iptables -A OUTPUT -o lo -j ACCEPT                 # loopback (Juice Shop local)
+sudo iptables -A OUTPUT -o lo -j ACCEPT                 # loopback (portail web local)
+sudo iptables -A OUTPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT  # réponses aux connexions entrantes (SSH…)
+sudo iptables -A OUTPUT -p udp --sport 68 --dport 67 -j ACCEPT  # renouvellement DHCP de la VM
 sudo iptables -A OUTPUT -d 10.9.0.0/24 -j ACCEPT        # réseau de labo
 sudo iptables -A OUTPUT -d 172.16.0.0/12 -j ACCEPT      # bridges Docker
 sudo iptables -P OUTPUT DROP                            # tout le reste : bloqué
